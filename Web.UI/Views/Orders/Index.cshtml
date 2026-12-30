@@ -1,0 +1,45 @@
+@model IEnumerable<CORE.Concretes.Entities.Order>
+@{
+    ViewData["Title"] = User.IsInRole("Admin") ? "Siparişler" : "Siparişlerim";
+}
+
+<h1 class="page-title">@ViewData["Title"]</h1>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+@if (!Model.Any())
+{
+    <p>Henüz sipariş yok.</p>
+}
+
+@foreach (var order in Model)
+{
+    <div class="order-card">
+        <h2 class="book-title">Sipariş #@order.Id</h2>
+        <p class="book-author">@order.CreatedAt.ToString("d MMMM yyyy HH:mm") · Kapıda ödeme</p>
+        <p>@order.FullName, @order.Phone<br />@order.Address</p>
+
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr><th>Kitap</th><th>Fiyat</th><th>Adet</th><th>Tutar</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in order.Items)
+                    {
+                        <tr>
+                            <td>@item.BookTitle</td>
+                            <td>@item.UnitPrice.ToString("N2") TL</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.TotalPrice.ToString("N2") TL</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="cart-total">Toplam: @order.Total.ToString("N2") TL</p>
+    </div>
+}

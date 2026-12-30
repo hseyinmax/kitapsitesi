@@ -1,0 +1,19 @@
+@model CORE.Concretes.DTOs.LoginDto
+@{
+    ViewData["Title"] = "Giriş";
+}
+
+<h1 class="page-title">Giriş</h1>
+
+<form method="post" asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl" class="narrow-form">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <label asp-for="Email">E-posta</label>
+    <input asp-for="Email" type="email" autocomplete="username" class="form-control mb-2" required />
+
+    <label asp-for="Password">Şifre</label>
+    <input asp-for="Password" autocomplete="current-password" class="form-control mb-3" required />
+
+    <button type="submit" class="btn btn-primary">Giriş yap</button>
+    <a asp-action="Register" asp-route-returnUrl="@ViewBag.ReturnUrl" class="btn btn-link">Hesabım yok</a>
+</form>

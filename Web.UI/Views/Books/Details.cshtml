@@ -1,0 +1,46 @@
+@model CORE.Concretes.Entities.Book
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="book-detail">
+    <div>
+        <partial name="_BookCover" />
+    </div>
+
+    <div>
+        <h1 class="page-title">@Model.Title</h1>
+        <p class="book-author">@Model.Author.FullName</p>
+
+        <p class="book-price">
+            @Model.DiscountedPrice.ToString("N2") TL
+            @if (Model.DiscountRate > 0)
+            {
+                <span class="old-price">@Model.Price.ToString("N2") TL</span>
+            }
+        </p>
+
+        @if (Model.Stock > 0)
+        {
+            <p class="in-stock">Stokta var</p>
+            <form method="post" asp-controller="Cart" asp-action="Add" asp-route-id="@Model.Id">
+                <button type="submit" class="cart-button">Sepete ekle</button>
+            </form>
+        }
+        else
+        {
+            <p class="out-of-stock">Tükendi</p>
+        }
+
+        <p>@Model.Description</p>
+
+        <table class="table">
+            <tr><th>Yayınevi</th><td>@Model.Publisher.Name</td></tr>
+            <tr><th>Kategori</th><td>@Model.Category.Name</td></tr>
+            <tr><th>Sayfa sayısı</th><td>@Model.PageCount</td></tr>
+            <tr><th>ISBN</th><td>@Model.Isbn</td></tr>
+        </table>
+
+        <a asp-controller="Home" asp-action="Index">Ana sayfaya dön</a>
+    </div>
+</div>

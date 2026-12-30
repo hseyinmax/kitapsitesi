@@ -1,0 +1,13 @@
+@model CORE.Concretes.Entities.Book
+
+@if (string.IsNullOrEmpty(Model.CoverImageUrl))
+{
+    <div class="book-cover cover-@(Model.Id % 5)" aria-hidden="true">
+        <span class="cover-title">@Model.Title</span>
+        <span class="cover-author">@Model.Author.FullName</span>
+    </div>
+}
+else
+{
+    <img class="book-cover" src="@Model.CoverImageUrl" alt="@Model.Title" />
+}

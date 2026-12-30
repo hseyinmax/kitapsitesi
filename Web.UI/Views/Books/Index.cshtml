@@ -1,0 +1,41 @@
+@model IEnumerable<CORE.Concretes.Entities.Book>
+@{
+    ViewData["Title"] = "Kitaplar";
+}
+
+<h2>Kitaplar</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<a asp-action="Create" class="btn btn-primary mb-3">Yeni Kitap</a>
+
+<div class="table-responsive">
+<table class="table">
+    <thead>
+        <tr><th>#</th><th>Kitap</th><th>Yazar</th><th>Yayınevi</th><th>Kategori</th><th>Fiyat</th><th>Stok</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Id</td>
+                <td>@book.Title</td>
+                <td>@book.Author.FullName</td>
+                <td>@book.Publisher.Name</td>
+                <td>@book.Category.Name</td>
+                <td>@book.Price.ToString("N2") TL</td>
+                <td>@book.Stock</td>
+                <td class="text-nowrap">
+                    <a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-secondary">Düzenle</a>
+                    <form method="post" asp-action="Delete" asp-route-id="@book.Id" class="d-inline" onsubmit="return confirm('Silmek istediğinize emin misiniz?')">
+                        <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>

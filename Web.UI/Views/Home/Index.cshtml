@@ -1,0 +1,41 @@
+﻿@model IEnumerable<CORE.Concretes.Entities.Book>
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<h1 class="page-title">Kitaplar</h1>
+
+<form class="search-form" method="get" asp-controller="Home" asp-action="Index">
+    <input type="search" name="search" value="@ViewBag.Search" placeholder="Kitap veya yazar ara" aria-label="Kitap veya yazar ara" />
+    <select name="categoryId" asp-items="ViewBag.Categories" aria-label="Kategori">
+        <option value="">Tüm kategoriler</option>
+    </select>
+    <button type="submit">Ara</button>
+</form>
+
+@if (!Model.Any())
+{
+    <p>Aradığınız kitap bulunamadı.</p>
+}
+
+<div class="book-grid">
+    @foreach (var book in Model)
+    {
+        <div class="book-card">
+            <partial name="_BookCover" model="book" />
+
+            <h2 class="book-title">
+                <a class="stretched-link" asp-controller="Books" asp-action="Details" asp-route-id="@book.Id">@book.Title</a>
+            </h2>
+            <p class="book-author">@book.Author.FullName</p>
+
+            <p class="book-price">
+                @book.DiscountedPrice.ToString("N2") TL
+                @if (book.DiscountRate > 0)
+                {
+                    <span class="old-price">@book.Price.ToString("N2") TL</span>
+                }
+            </p>
+        </div>
+    }
+</div>

@@ -1,0 +1,32 @@
+@model CORE.Concretes.DTOs.OrderCreateDto
+@{
+    ViewData["Title"] = "Siparişi Tamamla";
+    var items = (List<CORE.Concretes.DTOs.CartItemDto>)ViewBag.Items;
+}
+
+<h1 class="page-title">Siparişi Tamamla</h1>
+
+<ul>
+    @foreach (var item in items)
+    {
+        <li>@item.Book.Title × @item.Quantity: @item.TotalPrice.ToString("N2") TL</li>
+    }
+</ul>
+<p><strong>Toplam: @items.Sum(i => i.TotalPrice).ToString("N2") TL</strong> (kapıda ödeme)</p>
+
+<form method="post" asp-action="Checkout" class="narrow-form" onsubmit="this.querySelector('button').disabled = true">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input type="hidden" asp-for="Total" />
+
+    <label asp-for="FullName">Ad soyad</label>
+    <input asp-for="FullName" autocomplete="name" class="form-control mb-2" required />
+
+    <label asp-for="Phone">Telefon</label>
+    <input asp-for="Phone" type="tel" autocomplete="tel" class="form-control mb-2" required />
+
+    <label asp-for="Address">Teslimat adresi</label>
+    <textarea asp-for="Address" autocomplete="street-address" class="form-control mb-3" rows="3" required></textarea>
+
+    <button type="submit" class="btn btn-primary">Siparişi ver</button>
+    <a asp-action="Index" class="btn btn-secondary">Sepete dön</a>
+</form>

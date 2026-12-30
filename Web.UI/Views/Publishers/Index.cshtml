@@ -1,0 +1,41 @@
+@model IEnumerable<CORE.Concretes.Entities.Publisher>
+@{
+    ViewData["Title"] = "Yayınevleri";
+}
+
+<h2>Yayınevleri</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<form method="post" asp-action="Create" class="d-flex gap-2 mb-4">
+    <input type="text" name="name" class="form-control" placeholder="Yeni yayınevi adı" />
+    <button type="submit" class="btn btn-primary">Ekle</button>
+</form>
+
+<div class="table-responsive">
+<table class="table">
+    <thead>
+        <tr><th>#</th><th>Yayınevi</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var publisher in Model)
+        {
+            <tr>
+                <td>@publisher.Id</td>
+                <td><input form="edit-@publisher.Id" type="text" name="name" value="@publisher.Name" class="form-control" aria-label="Yayınevi adı" /></td>
+                <td class="text-nowrap">
+                    <form id="edit-@publisher.Id" method="post" asp-action="Update" asp-route-id="@publisher.Id" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-secondary">Kaydet</button>
+                    </form>
+                    <form method="post" asp-action="Delete" asp-route-id="@publisher.Id" class="d-inline" onsubmit="return confirm('Silmek istediğinize emin misiniz?')">
+                        <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>

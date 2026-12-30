@@ -1,0 +1,10 @@
+@model CORE.Concretes.DTOs.BookCreateDto
+@{
+    ViewData["Title"] = "Yeni Kitap";
+}
+
+<h2>Yeni Kitap</h2>
+
+<form method="post" asp-action="Create">
+    <partial name="_BookForm" />
+</form>

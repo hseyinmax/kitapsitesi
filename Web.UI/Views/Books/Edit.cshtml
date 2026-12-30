@@ -1,0 +1,11 @@
+@model CORE.Concretes.DTOs.BookEditDto
+@{
+    ViewData["Title"] = "Kitabı Düzenle";
+}
+
+<h2>Kitabı Düzenle</h2>
+
+<form method="post" asp-action="Edit" asp-route-id="@Model.Id">
+    <input type="hidden" asp-for="LoadedStock" />
+    <partial name="_BookForm" />
+</form>
